@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>RAKE Keywords</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+
+<body>
+
+<div class="page-bg">
+    <div class="particles"></div>
+</div>
+
+<main class="container">
+    <section class="card">
+        <h2>RAKE Keywords</h2>
+        <p class="subtitle">Extractor de frases clave</p>
+        <div class="divider"></div>
+        <form action="/procesar" method="post">
+            <textarea 
+                name="texto" 
+                rows="6" 
+                placeholder="Escribe o pega tu texto aquí..."
+            ></textarea>
+
+            <button type="submit">Procesar</button>
+        </form>
+
+        {% if keywords %}
+            <section class="results-box">
+                <h3>Resultados</h3>
+                <div class="keywords-scroll">
+                    <ul>
+                        {% for k in keywords %}
+                            <li>{{ k }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </section>
+        {% endif %}
+    </section>
+</main>
+
+</body>
+</html>
